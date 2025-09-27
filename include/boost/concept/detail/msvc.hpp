@@ -24,6 +24,9 @@ namespace boost { namespace concepts {
 template <class Model>
 struct check
 {
+	// fix warning C5204: 'boost::concepts::check<Model>': class has virtual functions, but its trivial destructor is not virtual; instances of objects derived from this class may not be destructed correctly
+	virtual ~check() = default;
+
     virtual void failed(Model* x)
     {
         x->~Model();
